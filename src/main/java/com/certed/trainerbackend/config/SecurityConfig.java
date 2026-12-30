@@ -451,13 +451,14 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-            List.of(
-                "http://localhost:3000",
-                "http://localhost:5173",
-                "https://freelance.certedtechnologies.com"
-            )
-        );
-
+    List.of(
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "https://freelance.certedtechnologies.com",
+        "https://workdofreelance.com",
+        "https://www.workdofreelance.com"
+    )
+);
         configuration.setAllowedMethods(
             List.of(
                 "GET",
