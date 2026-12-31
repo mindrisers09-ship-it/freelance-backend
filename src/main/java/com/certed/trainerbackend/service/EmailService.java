@@ -15,10 +15,10 @@ public class EmailService {
     
 
     private static final String FROM_EMAIL = "certded37@gmail.com";
-    private static final String COMPANY_NAME = "CertED Technologies";
+    private static final String COMPANY_NAME = "WorkDo";
 
     private static final String LOGO_PATH =
-            "static/images/logo_certed.png";
+            "static/images/Workdo.jpg";
 
     private static final String PRIMARY_COLOR = "#0B2D6B";
 
@@ -28,10 +28,11 @@ public class EmailService {
     // =====================================================
 
     private static final String WEBSITE_URL =
-            "https://www.certedtechnologies.com";
+            "https://workdofreelance.com/";
 
-    private static final String LOGIN_URL =
-            "https://freelance.certedtechnologies.com/login";
+   private static final String LOGIN_URL =
+        "https://workdofreelance.com/login";
+            
 
     public EmailService(JavaMailSender mailSender) {
         this.mailSender = mailSender;
@@ -67,13 +68,13 @@ public class EmailService {
             if (logo.exists()) {
                 logoHtml =
                         "<img src='cid:certedLogo' " +
-                        "alt='CertED Technologies' " +
+                        "alt='WorkDo' " +
                         "style='width:180px;max-width:100%;height:auto;" +
                         "display:block;margin:0 auto 12px auto;'>";
             } else {
                 logoHtml =
                         "<div style='font-size:25px;font-weight:bold;" +
-                        "color:#ffffff;'>CertED Technologies</div>";
+                        "color:#ffffff;'>WorkDo</div>";
             }
 
             String html = buildEmailTemplate(logoHtml, body);
@@ -145,7 +146,7 @@ public class EmailService {
                 logoHtml +
 
                 "<div style='font-size:13px;letter-spacing:1px;" +
-                "color:#eee5ff;'>TRAINER &amp; PARTNER PORTAL</div>" +
+                "color:#eee5ff;'>WORKDO FREELANCE PLATFORM</div>" +
 
                 "</td></tr>" +
 
@@ -168,7 +169,7 @@ public class EmailService {
 
                 "<div style='font-size:12px;line-height:1.8;" +
                 "color:#777777;margin-top:8px;'>" +
-                "Empowering Skills. Enabling Careers." +
+                "Connecting Talent. Enabling Opportunities." +
                 "<br>This is an automated email. " +
                 "Please do not reply directly to this message." +
                 "</div>" +
@@ -178,12 +179,12 @@ public class EmailService {
                 "target='_blank' " +
                 "style='color:" + PRIMARY_COLOR + ";" +
                 "text-decoration:underline;'>" +
-                "Visit Our Website" +
+                "Visit WorkDo" +
                 "</a></div>" +
 
                 "<div style='font-size:11px;color:#999999;" +
                 "margin-top:12px;'>" +
-                "&copy; CertED Technologies. All rights reserved." +
+                "Powered by CertED Technologies | &copy; CertED Technologies. All rights reserved." +
                 "</div>" +
 
                 "</td></tr>" +
@@ -269,7 +270,7 @@ public class EmailService {
                 "style='color:" + PRIMARY_COLOR + ";" +
                 "text-decoration:underline;'>" +
 
-                "Visit CertED Technologies" +
+                "Visit WorkDo" +
 
                 "</a></p>" +
 
@@ -323,7 +324,7 @@ public class EmailService {
         return greeting(name) +
 
                 "<p>Thank you for registering with " +
-                "<strong>CertED Technologies</strong>.</p>" +
+                "<strong>WorkDo</strong>.</p>" +
 
                 "<p>We are pleased to confirm that your " +
                 escapeHtml(accountType) +
@@ -340,11 +341,11 @@ public class EmailService {
 
                 actionLinks() +
 
-                "<p>Thank you for choosing CertED Technologies. " +
+                "<p>Thank you for choosing WorkDo. " +
                 "We look forward to working with you.</p>" +
 
                 "<p style='margin-bottom:0;'>Best regards,<br>" +
-                "<strong>Team CertED Technologies</strong></p>";
+                "<strong>Team WorkDo</strong></p>";
     }
 
     // =====================================================
@@ -353,7 +354,7 @@ public class EmailService {
 
     private String changePasswordButton() {
     String changePasswordUrl =
-            "https://freelance.certedtechnologies.com/forgot-password";
+        "https://workdofreelance.com/forgot-password";
 
     return "<div style='margin:24px 0;text-align:center;'>" +
             "<a href='" + changePasswordUrl + "' " +
@@ -376,14 +377,14 @@ public class EmailService {
     return greeting(name) +
 
             "<p>Congratulations! Your account with " +
-            "<strong>CertED Technologies</strong> " +
+            "<strong>WorkDo</strong> " +
             "has been successfully approved and is ready to use.</p>" +
 
             statusBox("ACCOUNT STATUS", "APPROVED") +
 
             credentialBox(email, password, role) +
 
-            "<p>You can now sign in to the relevant CertED portal " +
+            "<p>You can now sign in to your WorkDo account "  +
             "using the login details above.</p>" +
 
             actionLinks() +
@@ -395,10 +396,10 @@ public class EmailService {
             "Never share your password with anyone.</p>" +
 
             "<p>If you experience any login issues, please contact " +
-            "the CertED support team.</p>" +
+            "the WorkDo support team.</p>" +
 
             "<p style='margin-bottom:0;'>Best regards,<br>" +
-            "<strong>Team CertED Technologies</strong></p>";
+            "<strong>Team WorkDo</strong></p>";
 }
     // =====================================================
     // TRAINER REGISTRATION - PENDING APPROVAL
@@ -409,7 +410,7 @@ public class EmailService {
             String name
     ) {
         String subject =
-                "CertED Technologies | Trainer Registration Received";
+                "WorkDo | Trainer Registration Received";
 
         sendEmail(
                 email,
@@ -427,7 +428,7 @@ public class EmailService {
             String name
     ) {
         String subject =
-                "CertED Technologies | Partner Registration Received";
+                "WorkDo | Partner Registration Received";
 
         sendEmail(
                 email,
@@ -446,7 +447,7 @@ public class EmailService {
             String password
     ) {
         String subject =
-                "CertED Technologies | Employee Account Details";
+                "WorkDo | Employee Account Details";
 
         sendEmail(
                 email,
@@ -470,7 +471,7 @@ public class EmailService {
             String password
     ) {
         String subject =
-                "CertED Technologies | Partner Account Approved";
+                "WorkDo | Partner Account Approved";
 
         sendEmail(
                 email,
@@ -494,7 +495,7 @@ public class EmailService {
             String password
     ) {
         String subject =
-                "CertED Technologies | Trainer Account Approved";
+                "WorkDo | Trainer Account Approved";
 
         sendEmail(
                 email,
@@ -519,14 +520,14 @@ public void sendPasswordResetEmail(
 ) {
 
     String subject =
-            "CertED Technologies | Password Reset Request";
+            "WorkDo | Password Reset Request";
 
     String safeResetLink = escapeHtml(resetLink);
 
     String body = greeting(name) +
 
             "<p>We received a request to reset the password " +
-            "associated with your CertED Technologies account.</p>" +
+            "associated with your WorkDo account.</p>" +
 
             "<p>To create a new password, open the link below:</p>" +
 
@@ -566,7 +567,7 @@ public void sendPasswordResetEmail(
             "</ul>" +
 
             "<p style='margin-bottom:0;'>Best regards,<br>" +
-            "<strong>Team CertED Technologies</strong></p>";
+            "<strong>Team WorkDo</strong></p>";
 
         sendEmail(email, subject, body);
 }
@@ -614,7 +615,7 @@ public void sendApplicationStatusEmail(
         String remarks
 ) {
     String subject =
-            "CertED Technologies | Application Status Update";
+            "WorkDo | Application Status Update";
 
     String body = greeting(name) +
             "<p>Your application status has been updated.</p>" +
@@ -628,10 +629,10 @@ public void sendApplicationStatusEmail(
                     ? "<p><strong>Remarks:</strong> " +
                       escapeHtml(remarks) + "</p>"
                     : "") +
-            "<p>You can login to your CertED account to view " +
+            "<p>You can login to your WorkDo account to view " +
             "your application details.</p>" +
             actionLinks() +
-            "<p>Best regards,<br><strong>Team CertED Technologies</strong></p>";
+            "<p>Best regards,<br><strong>Team WorkDo</strong></p>";
 
     sendEmail(email, subject, body);
 }
@@ -654,8 +655,8 @@ public void sendInterviewInvitationEmail(
         boolean isRescheduled
 ) {
     String subject = isRescheduled
-            ? "CertED Technologies | Interview Rescheduled"
-            : "CertED Technologies | Interview Invitation";
+            ? "WorkDo | Interview Rescheduled"
+            : "WorkDo | Interview Invitation";
 
     String destinationDetails;
 
@@ -708,7 +709,7 @@ public void sendInterviewInvitationEmail(
                     : "") +
             "<p>Please be available at the scheduled time.</p>" +
             actionLinks() +
-            "<p>Best regards,<br><strong>Team CertED Technologies</strong></p>";
+            "<p>Best regards,<br><strong>Team WorkDo</strong></p>";
 
     sendEmail(email, subject, body);
 }
@@ -729,12 +730,12 @@ public void sendTrainerStatusUpdateEmail(
         String reason
 ) {
     String subject =
-            "CertED Technologies | Trainer Account Status Update";
+            "WorkDo | Trainer Account Status Update";
 
     String body = greeting(name) +
 
             "<p>Your trainer account status has been updated " +
-            "by the CertED administration team.</p>" +
+            "by the WorkDo administration team.</p>" +
 
             statusBox("CURRENT ACCOUNT STATUS", status) +
 
@@ -744,12 +745,12 @@ public void sendTrainerStatusUpdateEmail(
                     : "") +
 
             "<p>If you have questions regarding this status, " +
-            "please contact the CertED administration team.</p>" +
+            "please contact the WorkDo administration team.</p>" +
 
             actionLinks() +
 
             "<p style='margin-bottom:0;'>Best regards,<br>" +
-            "<strong>Team CertED Technologies</strong></p>";
+            "<strong>Team WorkDo</strong></p>";
 
     sendEmail(email, subject, body);
 }
@@ -765,12 +766,12 @@ public void sendPartnerStatusUpdateEmail(
         String reason
 ) {
     String subject =
-            "CertED Technologies | Partner Account Status Update";
+            "WorkDo | Partner Account Status Update";
 
     String body = greeting(name) +
 
             "<p>Your partner account status has been updated " +
-            "by the CertED administration team.</p>" +
+            "by the WorkDo administration team.</p>" +
 
             statusBox("CURRENT ACCOUNT STATUS", status) +
 
@@ -780,12 +781,12 @@ public void sendPartnerStatusUpdateEmail(
                     : "") +
 
             "<p>If you have questions regarding this status, " +
-            "please contact the CertED administration team.</p>" +
+            "please contact the WorkDo administration team.</p>" +
 
             actionLinks() +
 
             "<p style='margin-bottom:0;'>Best regards,<br>" +
-            "<strong>Team CertED Technologies</strong></p>";
+            "<strong>Team WorkDo</strong></p>";
 
     sendEmail(email, subject, body);
 }
